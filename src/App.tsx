@@ -36,6 +36,7 @@ const PLATFORM_FILTERS: Array<HostingPlatform | 'All'> = [
 const BASE_CATEGORY_FILTERS: Array<ProjectCategory | 'All'> = [
   'All',
   'Faith & Ministry',
+  'Real Estate',
   'Business & Wellness',
   'Media & Fun',
   'Health & Fitness',

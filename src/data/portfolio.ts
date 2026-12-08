@@ -2,6 +2,7 @@ export type HostingPlatform = 'Firebase' | 'Vercel' | 'Render';
 
 export type ProjectCategory =
   | 'Faith & Ministry'
+  | 'Real Estate'
   | 'Media & Fun'
   | 'Business & Wellness'
   | 'Health & Fitness'
@@ -27,7 +28,18 @@ export interface ProjectItem {
   techStack: string[];
   accentGradient: string;
   badgeColor: string;
-  iconKey: 'music' | 'mic' | 'spa' | 'book' | 'sparkles' | 'dumbbell' | 'heart' | 'rocket';
+  iconKey:
+    | 'music'
+    | 'mic'
+    | 'spa'
+    | 'book'
+    | 'sparkles'
+    | 'dumbbell'
+    | 'heart'
+    | 'rocket'
+    | 'guitar'
+    | 'moon'
+    | 'building';
 }
 
 export interface DeveloperProfile {
@@ -71,6 +83,79 @@ export const PROFILE: DeveloperProfile = {
 
 export const PROJECTS: ProjectItem[] = [
   {
+    id: 'fretcraft-guitar-chords',
+    title: 'FretCraft — Guitar Chord Shapes & Song Board',
+    subtitle: 'Color-Coded Guitar Chord Explorer & Song Board',
+    description:
+      'Interactive guitar fretboard and chord voicing explorer featuring color-coded intervals (Root, 3rd, 5th, 7th/9th), CAGED/barre & triad suggestions, custom shape crafting, and a side-by-side Song Board.',
+    url: 'https://guitarchord-eta.vercel.app',
+    repoUrl: 'https://github.com/codewat/guitarchord',
+    domainLabel: 'guitarchord-eta.vercel.app',
+    platform: 'Vercel',
+    category: 'Media & Fun',
+    previewImage: '/previews/fretcraft-guitar-chords.png',
+    featured: true,
+    createdAt: '2026-12-07T05:44:28.118Z',
+    highlights: [
+      'Interactive 15-fret guitar neck with color-coded Root, 3rd, 5th, and 7th/9th interval dots',
+      'Instant chord explorer across 12 root notes and 10 chord types (Maj, Min, 7, Maj7, m7, sus2/4, dim, aug, add9)',
+      'Suggested Open, Barre / CAGED, and 3-Note Triad voicings plus custom fretboard shape crafting',
+      'Built-in Song Board with side-by-side Play View, progression reordering, and one-click shape swapping',
+    ],
+    techStack: ['React', 'TypeScript', 'Vite', 'Tailwind CSS', 'Vercel'],
+    accentGradient: 'from-blue-500/25 via-indigo-500/10 to-slate-900',
+    badgeColor: 'text-sky-300 bg-sky-500/15 border-sky-500/30',
+    iconKey: 'guitar',
+  },
+  {
+    id: 'takipsilim-folklore-game',
+    title: 'Takipsilim — Philippine Folklore Mafia',
+    subtitle: 'Multi-Device Social Deduction Party Game',
+    description:
+      'A spooky-comedic Filipino mythology Mafia & Werewolf party game featuring 10 folklore roles (Manananggal, Tiktik, Sigbin, Babaylan, Albularyo, Marites, Tikbalang) with multi-device rooms and smart AI bots.',
+    url: 'https://takipsilim.onrender.com',
+    repoUrl: 'https://github.com/codewat/takipsilim',
+    domainLabel: 'takipsilim.onrender.com',
+    platform: 'Render',
+    category: 'Media & Fun',
+    previewImage: '/previews/takipsilim-folklore-game.png',
+    createdAt: '2026-12-03T05:35:13.857Z',
+    coldStartNote: 'Hosted on Render free tier — first visit may take ~20 seconds to wake up.',
+    highlights: [
+      '10 Philippine folklore roles across Kampon ng Dilim, Taumbayan, and Mga Ligaw plus Afterlife Spirits',
+      'Play solo against Filipino AI bots or host multi-device rooms with 4-letter codes & QR join',
+      'Built-in Auto-Moderator guiding Night actions, Dawn reveals, Town Hall discussion, and Day Trials',
+      'Illustrated tarot-style creature cards and interactive Field Guide for quick rules reference',
+    ],
+    techStack: ['Next.js', 'TypeScript', 'Socket.IO', 'Tailwind CSS', 'Render Cloud'],
+    accentGradient: 'from-amber-500/25 via-rose-500/10 to-slate-900',
+    badgeColor: 'text-fuchsia-300 bg-fuchsia-500/15 border-fuchsia-500/30',
+    iconKey: 'moon',
+  },
+  {
+    id: 'cemar-watin-realtor',
+    title: 'Cemar Watin, REALTOR® | Toronto & GTA',
+    subtitle: 'Toronto & GTA Real Estate & MLS® Portal',
+    description:
+      'Professional real estate platform for Cemar Watin, REALTOR® at HomeLife / Miracle Realty Ltd., Brokerage, featuring active TRREB MLS® listings across Toronto & the GTA, REALTOR.ca search, and a Canadian Mortgage Calculator.',
+    url: 'https://realestatesite-beta.vercel.app',
+    repoUrl: 'https://github.com/codewat/realestatesite',
+    domainLabel: 'realestatesite-beta.vercel.app',
+    platform: 'Vercel',
+    category: 'Real Estate',
+    previewImage: '/previews/cemar-watin-realtor.png',
+    createdAt: '2026-11-23T18:30:04.627Z',
+    highlights: [
+      'Featured MLS® representation showcase with photo gallery and direct REALTOR.ca® links',
+      'Filterable Toronto & GTA listings by location, property type, bedrooms, sale/lease, and CAD/USD currency',
+      'Interactive Canadian Mortgage Calculator with purchase price, down payment, rate, and 25/30-yr amortization',
+    ],
+    techStack: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS', 'Vercel'],
+    accentGradient: 'from-emerald-500/25 via-amber-500/10 to-slate-900',
+    badgeColor: 'text-emerald-300 bg-emerald-500/15 border-emerald-500/30',
+    iconKey: 'building',
+  },
+  {
     id: 'worshipdeck-songbook',
     title: 'WorshipDeck — Church Chords & Lyrics',
     subtitle: 'Offline-First Worship Songbook PWA',
@@ -82,7 +167,6 @@ export const PROJECTS: ProjectItem[] = [
     platform: 'Firebase',
     category: 'Faith & Ministry',
     previewImage: '/previews/worshipdeck-songbook.png',
-    featured: true,
     createdAt: '2026-11-10T00:00:00.000Z',
     highlights: [
       'Default 1. Chords and 2. Lyrics folders plus custom folders & Sunday setlist playlists',

@@ -1,5 +1,6 @@
 import { PROJECTS } from '../src/data/portfolio.js';
 import {
+  DEFAULT_EXCLUDED_NAMES,
   formatProjectTitle,
   mergeLaunches,
   normalizeDomain,
@@ -422,8 +423,7 @@ export async function GET(request: Request): Promise<Response> {
       PROJECTS.map((p) => normalizeRepo(p.repoUrl)).filter(Boolean)
     );
     const exclusionSet = new Set([
-      'mysite',
-      'mysite-portfolio',
+      ...DEFAULT_EXCLUDED_NAMES,
       ...excludedNames.map((n) => n.toLowerCase()),
     ]);
 

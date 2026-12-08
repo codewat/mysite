@@ -14,7 +14,12 @@ export interface RemoteLaunch {
   coldStartNote?: string;
 }
 
-const DEFAULT_EXCLUDED_NAMES = new Set(['mysite', 'mysite-portfolio']);
+export const DEFAULT_EXCLUDED_NAMES = new Set([
+  'mysite',
+  'mysite-portfolio',
+  'fretcraft',
+  'fretcraft-eosin.vercel.app',
+]);
 
 /** Normalize a URL or hostname into a lowercase bare domain for matching. */
 export function normalizeDomain(input: string): string {

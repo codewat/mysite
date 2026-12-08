@@ -1,12 +1,15 @@
 import {
   BookOpen,
+  Building2,
   Dumbbell,
+  Flower2,
+  Guitar,
   Heart,
   Mic,
+  Moon,
   Music2,
   Rocket,
   Sparkles,
-  Flower2,
 } from 'lucide-react';
 import type { ProjectItem } from '../data/portfolio';
 
@@ -32,6 +35,12 @@ export function ProjectIcon({
       return <Dumbbell className={className} />;
     case 'heart':
       return <Heart className={className} />;
+    case 'guitar':
+      return <Guitar className={className} />;
+    case 'moon':
+      return <Moon className={className} />;
+    case 'building':
+      return <Building2 className={className} />;
     case 'rocket':
       return <Rocket className={className} />;
   }

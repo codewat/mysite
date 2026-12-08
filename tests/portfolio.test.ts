@@ -4,10 +4,13 @@ import { filterProjects } from '../src/utils/filterProjects';
 import { mergeLaunches } from '../src/utils/mergeLaunches';
 
 describe('Portfolio Catalog & Filtering', () => {
-  it('contains all 7 requested live apps with unique IDs and valid HTTPS URLs', () => {
-    expect(PROJECTS).toHaveLength(7);
+  it('contains all 10 curated live apps with unique IDs and valid HTTPS URLs', () => {
+    expect(PROJECTS).toHaveLength(10);
 
     const expectedDomains = [
+      'guitarchord-eta.vercel.app',
+      'takipsilim.onrender.com',
+      'realestatesite-beta.vercel.app',
       'songbook-70d57.web.app',
       'kara-ok.onrender.com',
       'massage-clinic.vercel.app',
@@ -46,7 +49,7 @@ describe('Portfolio Catalog & Filtering', () => {
       platform: 'Vercel',
       category: 'All',
     });
-    expect(vercelApps).toHaveLength(5);
+    expect(vercelApps).toHaveLength(7);
 
     const firebaseApps = filterProjects(PROJECTS, {
       search: '',
@@ -61,8 +64,9 @@ describe('Portfolio Catalog & Filtering', () => {
       platform: 'Render',
       category: 'All',
     });
-    expect(renderApps).toHaveLength(1);
-    expect(renderApps[0].id).toBe('kara-ok');
+    expect(renderApps).toHaveLength(2);
+    expect(renderApps.map((p) => p.id)).toContain('takipsilim-folklore-game');
+    expect(renderApps.map((p) => p.id)).toContain('kara-ok');
 
     const faithApps = filterProjects(PROJECTS, {
       search: '',
@@ -70,6 +74,14 @@ describe('Portfolio Catalog & Filtering', () => {
       category: 'Faith & Ministry',
     });
     expect(faithApps).toHaveLength(2);
+
+    const realEstateApps = filterProjects(PROJECTS, {
+      search: '',
+      platform: 'All',
+      category: 'Real Estate',
+    });
+    expect(realEstateApps).toHaveLength(1);
+    expect(realEstateApps[0].id).toBe('cemar-watin-realtor');
 
     const searchWorkout = filterProjects(PROJECTS, {
       search: 'timer',
@@ -92,6 +104,13 @@ describe('Portfolio Catalog & Filtering', () => {
           createdAt: '2026-12-01T00:00:00.000Z',
         },
         {
+          id: 'prj_fretcraft_dup',
+          name: 'fretcraft',
+          url: 'https://fretcraft-eosin.vercel.app',
+          platform: 'Vercel',
+          createdAt: '2026-12-07T04:37:41.331Z',
+        },
+        {
           id: 'prj_existing_bible',
           name: 'bible-app',
           url: 'https://bible-app-five-umber.vercel.app/',
@@ -104,7 +123,7 @@ describe('Portfolio Catalog & Filtering', () => {
           name: 'budget-buddy',
           url: 'https://budget-buddy.onrender.com',
           platform: 'Render',
-          createdAt: '2026-11-20T10:00:00.000Z',
+          createdAt: '2026-12-08T10:00:00.000Z',
           coldStartNote: 'Hosted on Render free tier — first visit may take ~20 seconds to wake up.',
         },
         {
@@ -112,7 +131,7 @@ describe('Portfolio Catalog & Filtering', () => {
           name: 'choir-scheduler',
           url: 'https://choir-scheduler.vercel.app',
           platform: 'Vercel',
-          createdAt: '2026-11-24T12:00:00.000Z',
+          createdAt: '2026-12-09T12:00:00.000Z',
           framework: 'vite',
           title: 'Choir Scheduler',
         },
@@ -120,11 +139,12 @@ describe('Portfolio Catalog & Filtering', () => {
       ['scratch-demo']
     );
 
-    // Excludes `mysite` and does not duplicate curated `bible-app`.
+    // Excludes `mysite` & duplicate `fretcraft`, and does not duplicate curated `bible-app`.
     expect(merged).toHaveLength(PROJECTS.length + 2);
     expect(merged.some((p) => p.domainLabel.includes('mysite'))).toBe(false);
+    expect(merged.some((p) => p.domainLabel.includes('fretcraft-eosin'))).toBe(false);
 
-    // Newest launch becomes featured and placed first; WorshipDeck is unfeatured.
+    // Newest launch becomes featured and placed first; FretCraft is unfeatured.
     const featured = merged.filter((p) => p.featured);
     expect(featured).toHaveLength(1);
     expect(featured[0].title).toBe('Choir Scheduler');
@@ -134,7 +154,7 @@ describe('Portfolio Catalog & Filtering', () => {
     expect(merged[1].title).toBe('Budget Buddy');
     expect(merged[1].platform).toBe('Render');
     expect(
-      merged.find((p) => p.id === 'worshipdeck-songbook')?.featured
+      merged.find((p) => p.id === 'fretcraft-guitar-chords')?.featured
     ).toBe(false);
   });
 });
